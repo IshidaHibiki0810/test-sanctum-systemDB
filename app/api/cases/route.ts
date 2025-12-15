@@ -2,8 +2,7 @@
 
 import { NextResponse } from 'next/server';
 import { createClient } from "@libsql/client";
-//追加
-import { getCases } from '@/api/cases';
+
 // 環境変数からTurso接続情報を取得
 const url = process.env.DATABASE_URL;
 const authToken = process.env.DATABASE_AUTH_TOKEN;
