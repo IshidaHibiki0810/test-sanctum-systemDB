@@ -4,7 +4,7 @@
 
 // app/page.tsx
 import React from 'react';
-import { getCases } from '../lib/cases';
+import { getCases } from '/lib/cases';
 
 // 動的 SSR（Vercel 安定）
 export const dynamic = 'force-dynamic';
