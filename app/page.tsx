@@ -86,7 +86,7 @@ export default async function HomePage() {
           <p>{error}</p>
         </div>
       ) */
-        {error && (
+        {error ? (
   <div style={{ color: 'red', border: '1px solid red', padding: '10px' }}>
     <h2>🚨 接続エラー</h2>
     <p>{error}</p>
@@ -97,23 +97,24 @@ export default async function HomePage() {
       </pre>
     )}
   </div>
-        ) : (
-        <>
-          <h2>✌✌✌ 事例一覧 (Turso DBより)</h2>
+) : (
+  <>
+    <h2>✌✌✌ 事例一覧 (Turso DBより)</h2>
 
-          {cases.length === 0 ? (
-            <p>まだデータベースに事例データがありません。</p>
-          ) : (
-            <ul style={{ listStyleType: 'disc', paddingLeft: '20px' }}>
-              {cases.map((item: any) => (
-                <li key={item.id} style={{ marginBottom: '10px' }}>
-                  <strong>{item.title}</strong>: {item.content}
-                </li>
-              ))}
-            </ul>
-          )}
-        </>
-      )}
+    {cases.length === 0 ? (
+      <p>まだデータベースに事例データがありません。</p>
+    ) : (
+      <ul style={{ listStyleType: 'disc', paddingLeft: '20px' }}>
+        {cases.map((item: any) => (
+          <li key={item.id} style={{ marginBottom: '10px' }}>
+            <strong>{item.title}</strong>: {item.content}
+          </li>
+        ))}
+      </ul>
+    )}
+  </>
+)}
+
 
       <hr />
     </main>
