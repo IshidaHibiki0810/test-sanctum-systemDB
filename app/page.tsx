@@ -79,13 +79,7 @@ export default async function HomePage() {
       </p>
 
       <hr />
-/*
-      {error ? (
-        <div style={{ color: 'red', border: '1px solid red', padding: '10px' }}>
-          <h2>🚨 接続エラー</h2>
-          <p>{error}</p>
-        </div>
-      ) */
+
         {error ? (
   <div style={{ color: 'red', border: '1px solid red', padding: '10px' }}>
     <h2>🚨 接続エラー</h2>
