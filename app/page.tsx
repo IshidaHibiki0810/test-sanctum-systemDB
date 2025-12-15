@@ -2,66 +2,20 @@
 //動的に変更
 // app/page.tsx
 
+// app/page.tsx
 import React from 'react';
+import { getCases } from '@/api/cases';
 
-// 👇 ① これを追加するだけで「動的ページ」になる
+// 👇 動的 SSR（Vercel 安定）
 export const dynamic = 'force-dynamic';
 
-// Turso APIから事例データを取得する関数
-//デバック表示用
-async function fetchCaseDataFromAPI() {
-  const baseUrl =
-  process.env.NEXT_PUBLIC_BASE_URL
-    ? process.env.NEXT_PUBLIC_BASE_URL
-    : process.env.VERCEL_URL
-      ? `https://${process.env.VERCEL_URL}`
-      : 'http://localhost:3000';
-  const res = await fetch(`${baseUrl}/api/cases`, {
-    cache: 'no-store',
-  });
-
-  const body = await res.json();
-
-  if (!res.ok || body.ok === false) {
-    console.error('❌ API Response Error:', body);
-
-    throw new Error(
-      body?.message ??
-        `HTTP ${res.status}: ${res.statusText}`
-    );
-  }
-
-  return body.data;
-}
-/*async function fetchCaseDataFromAPI() {
-  // 👇 ② build / 本番で壊れない URL の作り方
-  const baseUrl =
-    process.env.NEXT_PUBLIC_BASE_URL ??
-    process.env.VERCEL_URL
-      ? `https://${process.env.VERCEL_URL}`
-      : 'http://localhost:3000';
-
-  const res = await fetch(`${baseUrl}/api/cases`, {
-    // 👇 ③ 完全動的であることを明示
-    cache: 'no-store',
-  });
-
-  if (!res.ok) {
-    const errorText = await res.text();
-    console.error('API Fetch Failed:', errorText);
-    throw new Error('APIからのデータ取得に失敗しました。');
-  }
-
-  return res.json();
-}*/
-
-// ページコンポーネント
 export default async function HomePage() {
   let cases: any[] = [];
   let error: string | null = null;
 
   try {
-    cases = await fetchCaseDataFromAPI();
+    // 👇 API を叩かず、直接 DB ロジックを呼ぶ
+    cases = await getCases();
   } catch (e: any) {
     error = e.message;
     console.error('Error displaying cases:', e);
@@ -70,47 +24,38 @@ export default async function HomePage() {
   return (
     <main style={{ padding: '20px', fontFamily: 'sans-serif' }}>
       <h1 className="text-4xl font-extrabold text-indigo-900 mt-4 mb-4 border-b-2 border-indigo-200 pb-2">
-        Sanctum Order System (Turso API接続テスト)🚬
+        Sanctum Order System (Turso DB直結)🚬
       </h1>
 
       <p>
-        このデータは、作成したサーバーレスAPI（/api/cases）を通じて
-        Turso DBから取得されます。
+        このデータは、Server Component から直接
+        Turso DB を参照して取得されています。
       </p>
 
       <hr />
 
-        {error ? (
-  <div style={{ color: 'red', border: '1px solid red', padding: '10px' }}>
-    <h2>🚨 接続エラー</h2>
-    <p>{error}</p>
+      {error ? (
+        <div style={{ color: 'red', border: '1px solid red', padding: '10px' }}>
+          <h2>🚨 接続エラー</h2>
+          <p>{error}</p>
+        </div>
+      ) : (
+        <>
+          <h2>✌✌✌ 事例一覧 (Turso DBより)</h2>
 
-    {process.env.NODE_ENV === 'development' && (
-      <pre style={{ whiteSpace: 'pre-wrap', marginTop: '10px' }}>
-        {error}
-      </pre>
-    )}
-  </div>
-) : (
-  <>
-    <h2>✌✌✌ 事例一覧 (Turso DBより)</h2>
-
-    {cases.length === 0 ? (
-      <p>まだデータベースに事例データがありません。</p>
-    ) : (
-      <ul style={{ listStyleType: 'disc', paddingLeft: '20px' }}>
-        {cases.map((item: any) => (
-          <li key={item.id} style={{ marginBottom: '10px' }}>
-            <strong>{item.title}</strong>: {item.content}
-          </li>
-        ))}
-      </ul>
-    )}
-  </>
-)}
-
-
-      <hr />
+          {cases.length === 0 ? (
+            <p>まだデータベースに事例データがありません。</p>
+          ) : (
+            <ul style={{ listStyleType: 'disc', paddingLeft: '20px' }}>
+              {cases.map((item: any) => (
+                <li key={item.id}>
+                  <strong>{item.title}</strong>: {item.content}
+                </li>
+              ))}
+            </ul>
+          )}
+        </>
+      )}
     </main>
   );
 }
