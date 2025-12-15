@@ -6,7 +6,7 @@
 import React from 'react';
 import { getCases } from '@/lib/cases';
 
-// 👇 動的 SSR（Vercel 安定）
+// 動的 SSR（Vercel 安定）
 export const dynamic = 'force-dynamic';
 
 export default async function HomePage() {
@@ -14,11 +14,10 @@ export default async function HomePage() {
   let error: string | null = null;
 
   try {
-    // 👇 API を叩かず、直接 DB ロジックを呼ぶ
     cases = await getCases();
   } catch (e: any) {
     error = e.message;
-    console.error('Error displaying cases:', e);
+    console.error(e);
   }
 
   return (
