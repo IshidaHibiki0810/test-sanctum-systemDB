@@ -8,7 +8,32 @@ import React from 'react';
 export const dynamic = 'force-dynamic';
 
 // Turso APIから事例データを取得する関数
+//デバック表示用
 async function fetchCaseDataFromAPI() {
+  const baseUrl =
+    process.env.NEXT_PUBLIC_BASE_URL ??
+    process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : 'http://localhost:3000';
+
+  const res = await fetch(`${baseUrl}/api/cases`, {
+    cache: 'no-store',
+  });
+
+  const body = await res.json();
+
+  if (!res.ok || body.ok === false) {
+    console.error('❌ API Response Error:', body);
+
+    throw new Error(
+      body?.message ??
+        `HTTP ${res.status}: ${res.statusText}`
+    );
+  }
+
+  return body.data;
+}
+/*async function fetchCaseDataFromAPI() {
   // 👇 ② build / 本番で壊れない URL の作り方
   const baseUrl =
     process.env.NEXT_PUBLIC_BASE_URL ??
@@ -28,7 +53,7 @@ async function fetchCaseDataFromAPI() {
   }
 
   return res.json();
-}
+}*/
 
 // ページコンポーネント
 export default async function HomePage() {
