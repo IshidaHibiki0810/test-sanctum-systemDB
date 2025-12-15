@@ -11,11 +11,11 @@ export const dynamic = 'force-dynamic';
 //デバック表示用
 async function fetchCaseDataFromAPI() {
   const baseUrl =
-    process.env.NEXT_PUBLIC_BASE_URL ??
-    process.env.VERCEL_URL
+  process.env.NEXT_PUBLIC_BASE_URL
+    ? process.env.NEXT_PUBLIC_BASE_URL
+    : process.env.VERCEL_URL
       ? `https://${process.env.VERCEL_URL}`
       : 'http://localhost:3000';
-
   const res = await fetch(`${baseUrl}/api/cases`, {
     cache: 'no-store',
   });
