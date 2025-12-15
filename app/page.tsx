@@ -79,13 +79,25 @@ export default async function HomePage() {
       </p>
 
       <hr />
-
+/*
       {error ? (
         <div style={{ color: 'red', border: '1px solid red', padding: '10px' }}>
           <h2>🚨 接続エラー</h2>
           <p>{error}</p>
         </div>
-      ) : (
+      ) */
+        {error && (
+  <div style={{ color: 'red', border: '1px solid red', padding: '10px' }}>
+    <h2>🚨 接続エラー</h2>
+    <p>{error}</p>
+
+    {process.env.NODE_ENV === 'development' && (
+      <pre style={{ whiteSpace: 'pre-wrap', marginTop: '10px' }}>
+        {error}
+      </pre>
+    )}
+  </div>
+        ) : (
         <>
           <h2>✌✌✌ 事例一覧 (Turso DBより)</h2>
 
